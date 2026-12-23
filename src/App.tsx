@@ -1,20 +1,17 @@
 import { Header } from "@/components/zerek/Header";
 import { Hero } from "@/components/zerek/Hero";
-import {
-  SolutionsSection,
-  AudienceSection,
-  FinalCta,
-  Footer,
-} from "@/components/zerek/sections";
+import { Showcase } from "@/components/zerek/Showcase";
+import { HowItWorks, Audience, FinalCta, Footer } from "@/components/zerek/sections";
 
 export function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <div id="top" className="min-h-screen antialiased">
       <Header />
       <main>
         <Hero />
-        <SolutionsSection />
-        <AudienceSection />
+        <Showcase />
+        <HowItWorks />
+        <Audience />
         <FinalCta />
       </main>
       <Footer />

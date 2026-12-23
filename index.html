@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zerek.ai — Automação e soluções digitais com IA pra PMEs</title>
-    <meta name="description" content="Agência de automação com inteligência artificial para PMEs: agentes de IA, captação de leads, automação de vendas, pós-venda, integração de sistemas e soluções digitais sob medida." />
+    <title>Zerek.ai — Atendimento e automação com IA para clínicas e imobiliárias</title>
+    <meta name="description" content="A Zerek.ai monta o atendente do seu WhatsApp, as automações por trás dele, o painel, o CRM e o site. Para clínicas e imobiliárias." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:title" content="Zerek.ai — Atende no automático. Cresce com IA." />
+    <meta property="og:description" content="Atendente de WhatsApp, automações, painel, CRM e site para clínicas e imobiliárias." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.zerek.com.br/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      try { if (localStorage.getItem("zk.theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+    </script>
   </head>
   <body>
+    <div class="backdrop"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

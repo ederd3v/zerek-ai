@@ -1,133 +1,61 @@
 import { useEffect, useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "./theme";
+import { WHATSAPP } from "./links";
 
-const WHATSAPP = "https://api.whatsapp.com/send?phone=5547996904704&text=Oi%21+Acessei+o+site+da+Zerek.IA+e+desejo+algumas+informa%C3%A7%C3%B5es";
+const NAV = [["Exemplos", "#exemplos"], ["Como funciona", "#como-funciona"], ["Para quem é", "#para-quem"]];
 
-const topics = [
-  { label: "Agentes de IA", id: "solucoes" },
-  { label: "Automações", id: "solucoes" },
-  { label: "Sites", id: "solucoes" },
-  { label: "CRM", id: "solucoes" },
-  { label: "Dashboards", id: "solucoes" },
-];
-
-const navLinks = [
-  { id: "solucoes", label: "Soluções" },
-  { id: "para-quem", label: "Para quem é" },
-  { id: "como-funciona", label: "Como funciona" },
-];
+export function Logo() {
+  return (
+    <a href="#top" className="flex items-center gap-2.5" aria-label="Zerek.ai, voltar ao topo">
+      <span className="grid size-8 place-items-center rounded-[10px] bg-solid text-solid-ink">
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6h12L6 18h12" /></svg>
+      </span>
+      <span className="text-[17px] font-medium tracking-tight">zerek<span className="text-ink-3">.ai</span></span>
+    </a>
+  );
+}
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const [theme, toggle] = useTheme();
+  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const f = () => setSolid(scrollY > 24);
+    f();
+    addEventListener("scroll", f, { passive: true });
+    return () => removeEventListener("scroll", f);
   }, []);
 
-  const scrollTo = (id: string) => {
-    setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "backdrop-blur-xl bg-background/80 border-b border-border/60"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="w-full px-4 lg:px-8 flex h-16 items-center justify-between gap-4">
-        {/* Logo */}
-        <a href="#top" className="flex flex-col leading-none shrink-0">
-          <span className="text-[22px] font-extrabold tracking-[-0.04em] text-foreground">
-            zerek<span className="text-primary">.ai</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 mt-1 text-[10px] text-primary-glow tracking-[0.04em]">
-            <span className="relative flex h-1.5 w-1.5 shrink-0">
-              <span className="absolute inset-0 animate-ping rounded-full bg-primary-glow opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary-glow" />
-            </span>
-            Soluções de automação com IA pra PMEs
-          </span>
-        </a>
-
-        {/* Topics — centered */}
-        <div className="hidden lg:flex flex-1 items-center justify-center overflow-x-auto scrollbar-none">
-          {topics.map((t, i) => (
-            <button
-              key={`${t.label}-${i}`}
-              onClick={() => scrollTo(t.id)}
-              onMouseEnter={() => setActiveIdx(i)}
-              onMouseLeave={() => setActiveIdx(null)}
-              className={`whitespace-nowrap px-3.5 py-1.5 text-[13.5px] transition-colors border-b-2 ${
-                activeIdx === i
-                  ? "text-foreground border-primary font-medium"
-                  : "text-muted-foreground/80 border-transparent font-normal"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        {/* CTA + mobile button */}
-        <div className="flex items-center gap-3">
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
-            style={{
-              background: "linear-gradient(135deg, #25D366, #128C7E)",
-              boxShadow: "0 0 16px rgba(37,211,102,0.35)",
-            }}
-          >
-            <MessageCircle className="h-4 w-4" />
-            Falar no WhatsApp
-          </a>
-          <button
-            aria-label="Abrir menu"
-            className="lg:hidden rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-surface"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="block h-0.5 w-5 bg-current mb-1" />
-            <span className="block h-0.5 w-5 bg-current mb-1" />
-            <span className="block h-0.5 w-5 bg-current" />
-          </button>
+    <header className="fixed inset-x-0 top-3 z-50">
+      <div className="wrap">
+        <div className={`rounded-[26px] border border-transparent py-2 transition-all duration-500 ${solid || open ? "header-glass px-3 sm:px-4" : "px-0"}`}>
+          <div className="flex items-center justify-between gap-3">
+            <Logo />
+            <nav className="hidden items-center gap-8 text-sm text-ink-2 md:flex">
+              {NAV.map(([t, h]) => <a key={h} href={h} className="transition-colors hover:text-ink">{t}</a>)}
+            </nav>
+            <div className="flex items-center gap-1.5">
+              <button onClick={toggle} className="grid size-10 place-items-center rounded-full text-ink-2 hover:bg-field hover:text-ink" aria-label={theme === "dark" ? "Mudar para o modo claro" : "Mudar para o modo escuro"}>
+                {theme === "dark" ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+              </button>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm max-sm:hidden!">
+                Falar no WhatsApp <span className="knob"><ArrowUpRight className="size-4" /></span>
+              </a>
+              <button onClick={() => setOpen(!open)} className="grid size-10 place-items-center rounded-full hover:bg-field md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
+                {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              </button>
+            </div>
+          </div>
+          {open && (
+            <nav className="rise mt-2 flex flex-col border-t border-line px-1 pt-2 pb-2 md:hidden">
+              {NAV.map(([t, h]) => <a key={h} href={h} onClick={() => setOpen(false)} className="py-3 text-lg">{t}</a>)}
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn btn-primary mt-2 justify-between!">Falar no WhatsApp <span className="knob"><ArrowUpRight className="size-4" /></span></a>
+            </nav>
+          )}
         </div>
       </div>
-
-      {open && (
-        <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur-xl">
-          <div className="container-zerek flex flex-col py-4 gap-1 text-sm">
-            {navLinks.map((l) => (
-              <button
-                key={l.id}
-                onClick={() => scrollTo(l.id)}
-                className="text-left text-muted-foreground hover:text-foreground py-2.5 border-b border-border/60"
-              >
-                {l.label}
-              </button>
-            ))}
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white"
-              style={{ background: "linear-gradient(135deg, #25D366, #128C7E)" }}
-            >
-              <MessageCircle className="h-4 w-4" />
-              Falar no WhatsApp
-            </a>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
